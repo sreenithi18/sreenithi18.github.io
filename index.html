@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sreenithi R — Portfolio</title>
+<meta name="description" content="Sreenithi R — PGDM candidate at Great Lakes Institute of Management. Technology consulting, AI/RAG systems, and independent app development.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #EFEEE3;
+    --paper-alt: #E7E4D4;
+    --ink: #14231C;
+    --ink-soft: #4B584E;
+    --bronze: #A9762F;
+    --bronze-deep: #7C5620;
+    --teal: #2F5D62;
+    --line: #C7C2AA;
+    --line-soft: #D8D4C2;
+    --max: 1080px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+  a{color:var(--teal);}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--bronze); outline-offset:3px;}
+
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  .display{font-family:'Fraunces', serif;}
+
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 32px;}
+
+  /* ---------- Left ledger rail (signature element) ---------- */
+  .rail{
+    position:fixed; left:28px; top:0; bottom:0; width:20px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    z-index:40;
+  }
+  .rail-line{position:absolute; top:8%; bottom:8%; width:1px; background:var(--line);}
+  .rail-ticks{position:relative; display:flex; flex-direction:column; gap:34px; z-index:2;}
+  .rail-tick{
+    width:9px; height:9px; border-radius:50%; background:var(--paper);
+    border:1px solid var(--bronze); cursor:pointer; position:relative;
+    transition: background .2s ease, transform .2s ease;
+  }
+  .rail-tick.active{background:var(--bronze); transform:scale(1.25);}
+  .rail-tick .tick-label{
+    position:absolute; left:20px; top:50%; transform:translateY(-50%);
+    font-size:11px; letter-spacing:.06em; white-space:nowrap; color:var(--ink-soft);
+    opacity:0; transition:opacity .15s ease; pointer-events:none; text-transform:uppercase;
+  }
+  .rail-tick:hover .tick-label, .rail-tick.active .tick-label{opacity:1;}
+  @media (max-width: 900px){ .rail{display:none;} }
+
+  /* ---------- Top mark ---------- */
+  .topmark{
+    position:fixed; top:0; left:0; right:0; z-index:30;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:18px 32px; font-size:13px; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--ink-soft);
+    background:linear-gradient(var(--paper) 60%, transparent);
+    pointer-events:none;
+  }
+  .topmark span{pointer-events:auto;}
+  .topmark .monogram{
+    font-family:'Fraunces', serif; font-weight:600; font-size:15px;
+    color:var(--ink); letter-spacing:.02em; text-transform:none;
+    border:1px solid var(--bronze); border-radius:50%;
+    width:34px; height:34px; display:flex; align-items:center; justify-content:center;
+    background:var(--paper);
+  }
+
+  section{padding:96px 0; border-bottom:1px solid var(--line-soft);}
+  section:last-of-type{border-bottom:none;}
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:.12em;
+    text-transform:uppercase; color:var(--bronze-deep); margin-bottom:18px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:''; width:22px; height:1px; background:var(--bronze);}
+
+  h1,h2,h3{font-family:'Fraunces', serif; font-weight:500; color:var(--ink);}
+
+  /* ---------- Hero ---------- */
+  .hero{padding-top:150px; padding-bottom:80px;}
+  .hero h1{
+    font-size:clamp(34px, 5vw, 58px); line-height:1.12; font-weight:500;
+    max-width:16ch; letter-spacing:-.01em;
+  }
+  .hero .sub{
+    margin-top:26px; max-width:56ch; font-size:17px; color:var(--ink-soft);
+  }
+  .hero .sub strong{color:var(--ink); font-weight:600;}
+
+  .ledger{
+    margin-top:56px; border-top:1px solid var(--line); max-width:640px;
+  }
+  .ledger-row{
+    display:flex; align-items:baseline; justify-content:space-between;
+    padding:13px 0; border-bottom:1px solid var(--line-soft);
+    font-family:'IBM Plex Mono', monospace; font-size:13.5px;
+  }
+  .ledger-row .label{color:var(--ink-soft);}
+  .ledger-row .dots{
+    flex:1; border-bottom:1px dotted var(--line); margin:0 10px 4px; min-width:20px;
+  }
+  .ledger-row .val{color:var(--bronze-deep); font-weight:500;}
+
+  /* ---------- generic layout helpers ---------- */
+  .section-head{display:flex; align-items:baseline; justify-content:space-between; gap:24px; flex-wrap:wrap; margin-bottom:48px;}
+  .section-head h2{font-size:clamp(26px,3vw,34px);}
+  .section-note{font-size:13px; color:var(--ink-soft); max-width:32ch; text-align:right;}
+  @media (max-width:640px){ .section-note{text-align:left;} }
+
+  p.lead{font-size:16.5px; color:var(--ink-soft); max-width:68ch;}
+
+  /* ---------- timeline (experience / education) ---------- */
+  .timeline{border-top:1px solid var(--line);}
+  .t-item{
+    display:grid; grid-template-columns:150px 1fr; gap:32px;
+    padding:30px 0; border-bottom:1px solid var(--line-soft);
+  }
+  @media (max-width:700px){ .t-item{grid-template-columns:1fr;} }
+  .t-date{
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--bronze-deep);
+    padding-top:4px;
+  }
+  .t-role{font-family:'Fraunces', serif; font-size:19px; font-weight:600; margin-bottom:2px;}
+  .t-org{font-size:14px; color:var(--ink-soft); margin-bottom:14px;}
+  .t-bullets{list-style:none;}
+  .t-bullets li{
+    position:relative; padding-left:18px; margin-bottom:9px; font-size:14.5px; color:var(--ink);
+  }
+  .t-bullets li::before{
+    content:'—'; position:absolute; left:0; color:var(--bronze);
+  }
+
+  /* ---------- ventures / cards ---------- */
+  .cards{display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line); margin-top:8px;}
+  @media (max-width:700px){ .cards{grid-template-columns:1fr;} }
+  .card{background:var(--paper); padding:32px;}
+  .card h3{font-size:19px; margin-bottom:8px;}
+  .card p{font-size:14.5px; color:var(--ink-soft); margin-bottom:14px;}
+  .card .tag{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:.05em;
+    text-transform:uppercase; color:var(--teal); display:block; margin-bottom:10px;
+  }
+  .card a.store-link{
+    font-size:13px; font-weight:500; text-decoration:none; border-bottom:1px solid var(--teal);
+    padding-bottom:1px;
+  }
+  .card a.store-link:hover{color:var(--bronze-deep); border-color:var(--bronze-deep);}
+
+  .repo-strip{margin-top:28px; padding-top:24px; border-top:1px dashed var(--line);}
+  .repo-strip p{font-size:14px; color:var(--ink-soft); margin-bottom:12px;}
+  .repo-list{display:flex; flex-wrap:wrap; gap:10px;}
+  .repo-chip{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; padding:7px 12px;
+    border:1px solid var(--line); border-radius:3px; text-decoration:none; color:var(--ink);
+    background:var(--paper-alt);
+  }
+  .repo-chip:hover{border-color:var(--bronze); color:var(--bronze-deep);}
+
+  /* ---------- analysis / case study ---------- */
+  .case{border:1px solid var(--line); padding:36px; background:var(--paper-alt);}
+  .case h3{font-size:21px; margin-bottom:16px; max-width:36ch;}
+  .case ul{list-style:none;}
+  .case li{position:relative; padding-left:18px; margin-bottom:11px; font-size:14.5px;}
+  .case li::before{content:'—'; position:absolute; left:0; color:var(--bronze);}
+
+  /* ---------- skills ---------- */
+  .skill-groups{display:grid; grid-template-columns:repeat(4,1fr); gap:28px;}
+  @media (max-width:800px){ .skill-groups{grid-template-columns:repeat(2,1fr);} }
+  .skill-group .g-label{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; text-transform:uppercase;
+    letter-spacing:.06em; color:var(--bronze-deep); margin-bottom:12px; display:block;
+  }
+  .skill-group ul{list-style:none;}
+  .skill-group li{font-size:14px; padding:5px 0; border-bottom:1px solid var(--line-soft); color:var(--ink-soft);}
+
+  /* ---------- leadership ---------- */
+  .lead-list{border-top:1px solid var(--line);}
+  .lead-item{display:flex; gap:20px; padding:20px 0; border-bottom:1px solid var(--line-soft); align-items:baseline;}
+  .lead-item .mark{font-family:'IBM Plex Mono', monospace; color:var(--bronze); font-size:13px; min-width:26px;}
+  .lead-item .txt strong{display:block; font-size:15px; margin-bottom:2px;}
+  .lead-item .txt span{font-size:13.5px; color:var(--ink-soft);}
+
+  /* ---------- contact ---------- */
+  .contact-grid{display:flex; flex-wrap:wrap; gap:16px; margin-top:32px;}
+  .contact-link{
+    display:flex; align-items:center; gap:10px; padding:16px 22px; border:1px solid var(--line);
+    text-decoration:none; color:var(--ink); font-size:14px; background:var(--paper-alt);
+    transition: border-color .15s ease, color .15s ease;
+  }
+  .contact-link:hover{border-color:var(--bronze); color:var(--bronze-deep);}
+  .contact-link .k{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--ink-soft); text-transform:uppercase;}
+  .btn-resume{
+    display:inline-flex; align-items:center; gap:8px; margin-top:36px; padding:14px 26px;
+    background:var(--ink); color:var(--paper); text-decoration:none; font-size:14px;
+    letter-spacing:.02em; border:1px solid var(--ink);
+  }
+  .btn-resume:hover{background:transparent; color:var(--ink);}
+
+  footer{padding:40px 0 60px; text-align:center; font-size:12.5px; color:var(--ink-soft);}
+</style>
+</head>
+<body>
+
+<div class="topmark">
+  <span class="monogram">SR</span>
+  <span class="mono" style="font-size:12px;">Chennai, India</span>
+</div>
+
+<nav class="rail" aria-label="Section navigation">
+  <div class="rail-line"></div>
+  <div class="rail-ticks" id="railTicks">
+    <div class="rail-tick" data-target="about"><span class="tick-label">Profile</span></div>
+    <div class="rail-tick" data-target="experience"><span class="tick-label">Track record</span></div>
+    <div class="rail-tick" data-target="ventures"><span class="tick-label">Ventures</span></div>
+    <div class="rail-tick" data-target="analysis"><span class="tick-label">Analysis</span></div>
+    <div class="rail-tick" data-target="credentials"><span class="tick-label">Credentials</span></div>
+    <div class="rail-tick" data-target="contact"><span class="tick-label">Contact</span></div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="eyebrow">PGDM Candidate · Great Lakes Institute of Management</div>
+    <h1>Sreenithi R turns messy data into decisions worth acting on.</h1>
+    <p class="sub">Sixteen months building <strong>AI-powered retrieval systems</strong> at EY. Two Android apps <strong>designed, built and shipped solo</strong>. Now working through the financials behind Apollo Tyres and Colgate at GLIM — looking for a summer internship where analysis meets execution.</p>
+
+    <div class="ledger">
+      <div class="ledger-row"><span class="label">EY, Technology Consulting</span><span class="dots"></span><span class="val">16 months</span></div>
+      <div class="ledger-row"><span class="label">Android apps shipped independently</span><span class="dots"></span><span class="val">02</span></div>
+      <div class="ledger-row"><span class="label">Reach, Kriya Open Quiz (convened)</span><span class="dots"></span><span class="val">1,500+</span></div>
+      <div class="ledger-row"><span class="label">CGPA, BE Computer Science</span><span class="dots"></span><span class="val">8.34 / 10</span></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-head">
+      <h2>Profile</h2>
+      <p class="section-note">The short version, for anyone skimming.</p>
+    </div>
+    <p class="lead">
+      A PGDM candidate at Great Lakes Institute of Management, Chennai, with prior experience in technology
+      consulting at EY — where I built AI-driven enterprise tools, from document retrieval systems to
+      automated data pipelines. I independently designs, develops, and ships Android apps under
+      <strong style="color:var(--ink);">Sreenithi Tech</strong>, with a particular focus on making Tamil
+      literature more accessible through interactive learning. At GLIM, that same builder's instinct now
+      shows up in financial analysis, case competitions, and leadership roles across student committees.
+    </p>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-head">
+      <h2>Track record</h2>
+      <p class="section-note">Roles, in order.</p>
+    </div>
+    <div class="timeline">
+      <div class="t-item">
+        <div class="t-date">OCT 2025 —<br>MAY 2026</div>
+        <div>
+          <div class="t-role">Senior Analyst, Technology Consulting</div>
+          <div class="t-org">EY</div>
+          <ul class="t-bullets">
+            <li>Developed and enhanced an enterprise AI document retrieval platform using Retrieval-Augmented Generation (RAG), enabling contextual search across engineering documents and technical drawings.</li>
+            <li>Engineered OCR- and LLM-based image retrieval capabilities to extract information from scanned engineering drawings and integrate visual content into AI-assisted search.</li>
+            <li>Improved application scalability by implementing asynchronous and multithreaded processing techniques, optimizing document retrieval under concurrent user workloads.</li>
+            <li>Designed and developed automated web data acquisition pipelines using Playwright and Tavily to enrich enterprise AI knowledge repositories with external information.</li>
+            <li>Collaborated with consulting and engineering teams to translate business requirements into scalable AI-enabled solutions, supporting end-to-end solution development and deployment.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="t-item">
+        <div class="t-date">JAN 2025 —<br>AUG 2025</div>
+        <div>
+          <div class="t-role">Technology Consulting Intern</div>
+          <div class="t-org">EY</div>
+          <ul class="t-bullets">
+            <li>Contributed to AI and automation projects by developing RAG chatbot prototypes and data processing solutions.</li>
+            <li>Worked with cross-functional teams throughout solution development, testing, and deployment.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="t-item">
+        <div class="t-date">2024</div>
+        <div>
+          <div class="t-role">PwC Digital &amp; Cloud Launchpad Program</div>
+          <div class="t-org">Industry training</div>
+          <ul class="t-bullets">
+            <li>Completed industry-focused training in Cloud Fundamentals, DevOps, Oracle RDBMS, Java, and Responsive Web Design.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VENTURES -->
+  <section id="ventures">
+    <div class="section-head">
+      <h2>Ventures</h2>
+      <p class="section-note">Built and shipped independently, end to end.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <span class="tag">Flutter · Play Store</span>
+        <h3>Thirukkural Flashcards</h3>
+        <p>An interactive way to learn Thirukkural — classical Tamil couplets — through drag-and-drop word ordering and match games, with streaks, hints, and adjustable difficulty. Owned the full lifecycle: architecture, UI/UX, and Play Store deployment.</p>
+        <a class="store-link" href="https://play.google.com/store/apps/details?id=com.sreenithitech.thirukural_flashcards&pcampaignid=web_share" target="_blank" rel="noopener">View on Play Store →</a>
+      </div>
+      <div class="card">
+        <span class="tag">Flutter · Play Store</span>
+        <h3>Number Detective</h3>
+        <p>A logical-reasoning game built and published independently — from concept through to AdMob integration and release. Focused on quick, replayable puzzle mechanics.</p>
+        <a class="store-link" href="https://play.google.com/store/apps/details?id=com.sreenithitech.numberdetective&pcampaignid=web_share" target="_blank" rel="noopener">View on Play Store →</a>
+      </div>
+    </div>
+    <div class="repo-strip">
+      <p>Also on GitHub — a running log of smaller builds and experiments:</p>
+      <div class="repo-list">
+        <a class="repo-chip" href="https://github.com/sreenithi18/ASAPP-Hackathon" target="_blank" rel="noopener">ASAPP-Hackathon — RAG QA bot for research papers</a>
+        <a class="repo-chip" href="https://github.com/sreenithi18/Crypto-Price-Prediction" target="_blank" rel="noopener">Crypto-Price-Prediction</a>
+        <a class="repo-chip" href="https://github.com/sreenithi18/PSG-certs" target="_blank" rel="noopener">PSG-certs — blockchain certificate issuance</a>
+        <a class="repo-chip" href="https://github.com/sreenithi18" target="_blank" rel="noopener">Full profile ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANALYSIS -->
+  <section id="analysis">
+    <div class="section-head">
+      <h2>Analysis</h2>
+      <p class="section-note">Where the tech background meets the MBA coursework.</p>
+    </div>
+    <div class="case">
+      <h3>Comparative Financial Analysis of Apollo Tyres and Industry Competitors</h3>
+      <ul>
+        <li>Conducted a five-year comparative financial analysis of Apollo Tyres against industry competitors, evaluating growth, profitability, efficiency, financing, and shareholder metrics.</li>
+        <li>Analyzed annual reports and financial statements to benchmark business performance and derive strategic insights on competitive positioning and financial trends.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CREDENTIALS -->
+  <section id="credentials">
+    <div class="section-head">
+      <h2>Credentials</h2>
+      <p class="section-note">Education and where the skills come from.</p>
+    </div>
+    <div class="timeline">
+      <div class="t-item">
+        <div class="t-date">2026 —<br>2028</div>
+        <div>
+          <div class="t-role">PGDM</div>
+          <div class="t-org">Great Lakes Institute of Management, Chennai</div>
+        </div>
+      </div>
+      <div class="t-item">
+        <div class="t-date">2021 —<br>2025</div>
+        <div>
+          <div class="t-role">BE, Computer Science Engineering</div>
+          <div class="t-org">PSG College of Technology, Coimbatore · CGPA 8.34/10</div>
+        </div>
+      </div>
+      <div class="t-item">
+        <div class="t-date">2019 —<br>2021</div>
+        <div>
+          <div class="t-role">Class 12 (95.6%) · Class 10 (95.4%)</div>
+          <div class="t-org">SNM Matric Hr Sec School, Sivakasi</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:64px;">
+      <div class="section-head" style="margin-bottom:24px;">
+        <h2 style="font-size:22px;">Skills</h2>
+      </div>
+      <div class="skill-groups">
+        <div class="skill-group">
+          <span class="g-label">Programming</span>
+          <ul><li>Python</li><li>Flutter / Dart</li><li>SQL</li></ul>
+        </div>
+        <div class="skill-group">
+          <span class="g-label">AI &amp; ML</span>
+          <ul><li>Retrieval-Augmented Generation</li><li>Machine Learning</li><li>LLM-based OCR</li></ul>
+        </div>
+        <div class="skill-group">
+          <span class="g-label">Data &amp; Cloud</span>
+          <ul><li>Microsoft Excel</li><li>AWS</li><li>Automated data pipelines</li></ul>
+        </div>
+        <div class="skill-group">
+          <span class="g-label">Delivery</span>
+          <ul><li>Web &amp; app development</li><li>Play Store deployment</li><li>Cross-functional delivery</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:64px;">
+      <div class="section-head" style="margin-bottom:8px;">
+        <h2 style="font-size:22px;">Leadership</h2>
+      </div>
+      <div class="lead-list">
+        <div class="lead-item"><span class="mark">01</span><div class="txt"><strong>Class Representative</strong><span>Point of contact between cohort and faculty.</span></div></div>
+        <div class="lead-item"><span class="mark">02</span><div class="txt"><strong>Content Head, ASQ Club</strong><span>Quiz club — designed content for club events.</span></div></div>
+        <div class="lead-item"><span class="mark">03</span><div class="txt"><strong>Convener, Kriya Open Quiz</strong><span>Organized an inter-college quiz reaching 1,500+ participants.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-head">
+      <h2>Contact</h2>
+      <p class="section-note">Open to SIP and full-time conversations.</p>
+    </div>
+    <div class="contact-grid">
+      <a class="contact-link" href="mailto:sreenithi1804@gmail.com"><span class="k">Email</span> sreenithi1804@gmail.com</a>
+      <a class="contact-link" href="https://www.linkedin.com/in/sreenithi-rajendran-21a806224" target="_blank" rel="noopener"><span class="k">LinkedIn</span> /sreenithi-rajendran</a>
+      <a class="contact-link" href="https://github.com/sreenithi18" target="_blank" rel="noopener"><span class="k">GitHub</span> /sreenithi18</a>
+    </div>
+    <a class="btn-resume" href="Sreenithi_R_Resume.pdf" target="_blank" rel="noopener">Download full résumé (PDF)</a>
+  </section>
+
+</main>
+
+<footer>Sreenithi R · Chennai, India · Built &amp; hosted on GitHub Pages</footer>
+
+<script>
+  const ticks = document.querySelectorAll('.rail-tick');
+  const sections = Array.from(ticks).map(t => document.getElementById(t.dataset.target));
+
+  ticks.forEach(t => {
+    t.addEventListener('click', () => {
+      document.getElementById(t.dataset.target).scrollIntoView({behavior:'smooth'});
+    });
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const tick = document.querySelector('.rail-tick[data-target="' + entry.target.id + '"]');
+      if (!tick) return;
+      if (entry.isIntersecting) {
+        ticks.forEach(t => t.classList.remove('active'));
+        tick.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+
+  sections.forEach(s => { if (s) observer.observe(s); });
+</script>
+
+</body>
+</html>
